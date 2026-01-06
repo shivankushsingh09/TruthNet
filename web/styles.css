@@ -1,0 +1,215 @@
+:root {
+    --primary: #00d2ff;
+    --secondary: #3a7bd5;
+    --accent: #f40076;
+    --bg-dark: #0b0e14;
+    --text-light: #e0e0e0;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glow-real: #00ff88;
+    --glow-fake: #ff3c3c;
+}
+
+/* Base Body Adjustments */
+body {
+    font-family: 'Roboto', sans-serif;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background & Overlays */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/bg.png') no-repeat center center/cover;
+    filter: brightness(0.4) contrast(1.1);
+    z-index: -1;
+}
+
+/* Typography Customizations */
+.tracking-orbitron {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 8px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tracking-widest {
+    letter-spacing: 3px;
+}
+
+.tracking-wider {
+    letter-spacing: 1.5px;
+}
+
+.text-accent {
+    color: var(--accent);
+    -webkit-text-fill-color: initial;
+}
+
+/* Custom Bootstrap Components */
+.glass {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 25px !important;
+}
+
+.bg-black-20 {
+    background: rgba(0, 0, 0, 0.3) !important;
+}
+
+.bg-white-10 {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.border-glass {
+    border-color: var(--glass-border) !important;
+}
+
+textarea.form-control {
+    border-radius: 12px;
+    min-height: 180px;
+    transition: all 0.3s ease;
+}
+
+textarea.form-control:focus {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+    color: white;
+}
+
+/* Custom Button */
+.btn-truthnet {
+    background: linear-gradient(45deg, var(--secondary), var(--primary));
+    border: none;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-truthnet:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.4);
+    color: white;
+}
+
+/* Result Theming */
+.badge.real {
+    background: rgba(0, 255, 136, 0.15) !important;
+    color: var(--glow-real) !important;
+    border: 1px solid var(--glow-real);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+}
+
+.badge.fake {
+    background: rgba(255, 60, 60, 0.15) !important;
+    color: var(--glow-fake) !important;
+    border: 1px solid var(--glow-fake);
+    box-shadow: 0 0 10px rgba(255, 60, 60, 0.2);
+}
+
+.progress-bar.real {
+    background-color: var(--glow-real) !important;
+}
+
+.progress-bar.fake {
+    background-color: var(--glow-fake) !important;
+}
+
+.text-primary-glow {
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+/* Status Dot */
+.pulse-dot {
+    height: 10px;
+    width: 10px;
+    background-color: #ff3c3c;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.pulse-dot.online {
+    background-color: var(--glow-real);
+    box-shadow: 0 0 10px var(--glow-real);
+    animation: pulse 1.5s infinite;
+}
+
+/* Utility Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(0, 255, 136, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 255, 136, 0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-in;
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown 1s ease-out;
+}
+
+.animate-zoom-in {
+    animation: zoomIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
